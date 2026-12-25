@@ -54,3 +54,12 @@ Only the UUID of users explicitly added to `admin_users` is authorised. Do not e
 - Supabase free-plan quotas, inactivity/pause rules and current pricing can change; review the plan before relying on it for a business.
 - Configure a custom domain and test login, uploads, public catalogue visibility and admin permissions before announcing the site.
 - Back up your catalogue and project settings regularly.
+
+
+## Customer enquiries (new)
+1. In Supabase SQL Editor, run `supabase-enquiries-migration.sql` once.
+2. Keep your existing `supabase-config.js` values. Do not replace them with placeholders.
+3. Upload the updated `index.html` and `admin.html` to the root of your GitHub repository and push to `main`.
+4. Vercel will redeploy. Test a custom enquiry and a catalogue enquiry; both should appear in Admin → Customer enquiries.
+
+The public website can insert enquiries but cannot read them. Only authenticated users listed in `admin_users` can view and update enquiry statuses. WhatsApp opens after the enquiry is saved.
